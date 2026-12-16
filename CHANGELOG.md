@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project tracks the [FaceFusion](https://github.com/facefusion/facefusion)
 release it packages.
 
+## [3.10.0] - 2026-12-16
+
+### Changed
+
+- Bump FaceFusion to 3.10.0
+- Bump runpodctl to v3.2.0
+
 ## [3.9.2] - 2026-10-27
 
 ### Changed
