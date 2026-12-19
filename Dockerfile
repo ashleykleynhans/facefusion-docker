@@ -85,6 +85,7 @@ RUN /install.sh && rm /install.sh
 
 # Install apps
 ARG RUNPODCTL_VERSION
+ARG CROC_VERSION
 COPY ../../code-server/vsix/*.vsix /tmp/
 COPY ../../code-server/settings.json /root/.local/share/code-server/User/settings.json
 COPY --chmod=755 ../../build/apps.sh /apps.sh

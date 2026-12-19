@@ -41,7 +41,13 @@ wget "https://github.com/runpod/runpodctl/releases/download/${RUNPODCTL_VERSION}
     mv runpodctl /usr/local/bin
 
 # Install croc
-curl https://getcroc.schollz.com | bash
+CROC_TARBALL="croc_${CROC_VERSION}_Linux-64bit.tar.gz"
+curl -fsSL "https://github.com/schollz/croc/releases/download/${CROC_VERSION}/${CROC_TARBALL}" -o "/tmp/${CROC_TARBALL}" && \
+    curl -fsSL "https://github.com/schollz/croc/releases/download/${CROC_VERSION}/croc_${CROC_VERSION}_checksums.txt" -o /tmp/croc_checksums.txt && \
+    awk -v tarball="${CROC_TARBALL}" '$2 == tarball' /tmp/croc_checksums.txt | (cd /tmp && sha256sum -c -) && \
+    tar -xzf "/tmp/${CROC_TARBALL}" -C /usr/local/bin croc croc-update && \
+    chmod a+x /usr/local/bin/croc /usr/local/bin/croc-update && \
+    rm -f "/tmp/${CROC_TARBALL}" /tmp/croc_checksums.txt
 
 # Install speedtest CLI
 curl -s https://packagecloud.io/install/repositories/ookla/speedtest-cli/script.deb.sh | bash && \

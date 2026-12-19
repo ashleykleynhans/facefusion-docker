@@ -22,6 +22,10 @@ variable "CU_VERSION" {
     default = "124"
 }
 
+variable "CROC_VERSION" {
+    default = "v11.7.4"
+}
+
 target "default" {
     dockerfile = "Dockerfile"
     tags = ["${REGISTRY}/${REGISTRY_USER}/${APP}:${RELEASE}${RELEASE_SUFFIX}"]
@@ -34,5 +38,6 @@ target "default" {
         FACEFUSION_VERSION = "${RELEASE}"
         FACEFUSION_CUDA_VERSION = "12.4"
         RUNPODCTL_VERSION = "v3.2.0"
+        CROC_VERSION = "${CROC_VERSION}"
     }
 }
